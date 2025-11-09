@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-text: #333541;
+  --color-border-grey: rgba(135, 135, 135, .25);
+  --color-placeholder-grey: #878787;
+  --color-ielts-red: #E31837;
+  --color-background-grey: #F5F5F5;
+}
+
+@layer base {
+  :root {
+    font-family: 'proxima-nova', system-ui, sans-serif;
+    color: #333541;
+    background-color: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .ielts-input {
+    @apply w-full px-4 py-2.5 border border-border-grey text-base leading-7 outline-none transition-colors;
+    @apply focus:border-ielts-red focus-visible:outline-1;
+    @apply placeholder:text-placeholder-grey;
+    @apply rounded-md
+  }
+
+  .ielts-input.error {
+    @apply border-ielts-red;
+    border-width: 1.5px;
+  }
+
+  .ielts-button {
+    @apply px-4 py-3 h-12 bg-ielts-red text-white font-semibold cursor-pointer;
+    @apply hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity;
+    @apply rounded-full
+  }
+
+  .ielts-error-text {
+    @apply text-xs px-4 py-1.5 text-ielts-red mt-1;
+  }
+  
+  .ielts-button-outline {
+    @apply px-4 py-3 h-12 bg-white font-semibold cursor-pointer border;
+    @apply hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity;
+    @apply rounded-full
+  }
+}
