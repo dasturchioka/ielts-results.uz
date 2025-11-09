@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { Helmet } from "react-helmet";
+import { useEffect, useState } from "react";
 
 export default function ResultTable() {
   const navigate = useNavigate();
@@ -39,11 +38,13 @@ export default function ResultTable() {
     },
   ];
 
+  useEffect(() => {
+    document.title = "Check your IELTS results | IDP IELTS";
+  }, []);
+
   return (
     <>
-      <Helmet>
-        <title>Check your IELTS results | IDP IELTS</title>
-      </Helmet>
+
       <div className="min-h-screen bg-[#f4f5f4]">
         {/* Header */}
         <header className="bg-white border-b border-[#e3e3e2]">

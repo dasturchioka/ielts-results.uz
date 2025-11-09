@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { Helmet } from "react-helmet";
+import { useEffect, useState } from "react";
 
 interface FormData {
   givenName: string;
@@ -49,11 +48,13 @@ export default function CheckYourResult() {
     }
   };
 
+  useEffect(() => {
+    document.title = "Check your IELTS results | IDP IELTS";
+  }, []); // Re-run effect when pageTitle changes
+
   return (
     <>
-      <Helmet>
-        <title>Check your IELTS results | IDP IELTS</title>
-      </Helmet>
+
       <div className="min-h-screen bg-[#f4f5f4] py-14">
         {/* Main Content */}
         <main className="max-w-2xl mx-auto p-12  bg-white border border-[#e3e3e2]">

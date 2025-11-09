@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Helmet } from "react-helmet";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 type SkillType = "Overall" | "Speaking" | "Listening" | "Reading" | "Writing";
@@ -106,11 +105,14 @@ export default function ResultScore() {
     },
   ];
 
+  useEffect(() => {
+    document.title = "Results final score";
+  }, []); // Re-run effect when pageTitle changes
+
+
   return (
     <>
-      <Helmet>
-        <title>Results final score</title>
-      </Helmet>
+
       <div className="min-h-screen bg-[#f4f5f4]">
         {/* Header */}
         <header className="bg-white border-b border-[#e3e3e2]">
